@@ -1,0 +1,94 @@
+@model deneme_api.ViewModels.BilgisayarIndexViewModel
+
+@{
+    ViewData["Title"] = "Bilgisayar";
+}
+
+<h2>Bilgisayar Yönetimi</h2>
+<p>
+    <a asp-action="CreatePage" class="btn btn-success">Yeni Ekle Sayfası</a>
+</p>
+
+<div class="row">
+    <div class="col-md-5">
+        <h4>Yeni Bilgisayar</h4>
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Create.Ad" class="form-label"></label>
+                <input asp-for="Create.Ad" class="form-control" />
+                <span asp-validation-for="Create.Ad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Create.Ram" class="form-label"></label>
+                <input asp-for="Create.Ram" class="form-control" />
+                <span asp-validation-for="Create.Ram" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Create.Cpu" class="form-label"></label>
+                <input asp-for="Create.Cpu" class="form-control" />
+                <span asp-validation-for="Create.Cpu" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Create.Gpu" class="form-label"></label>
+                <input asp-for="Create.Gpu" class="form-control" />
+                <span asp-validation-for="Create.Gpu" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Create.Disk" class="form-label"></label>
+                <input asp-for="Create.Disk" class="form-control" />
+                <span asp-validation-for="Create.Disk" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Create.Fiyat" class="form-label"></label>
+                <input asp-for="Create.Fiyat" class="form-control" />
+                <span asp-validation-for="Create.Fiyat" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Ekle</button>
+        </form>
+    </div>
+
+    <div class="col-md-7">
+        <h4>Kayıtlar</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Ad</th>
+                    <th>RAM</th>
+                    <th>CPU</th>
+                    <th>GPU</th>
+                    <th>Disk</th>
+                    <th>Fiyat</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Ad</td>
+                    <td>@item.Ram</td>
+                    <td>@item.Cpu</td>
+                    <td>@item.Gpu</td>
+                    <td>@item.Disk</td>
+                    <td>@item.Fiyat</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Silmek istediğine emin misin?');">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

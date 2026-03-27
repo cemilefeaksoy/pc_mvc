@@ -1,0 +1,50 @@
+@model deneme_api.Dtos.BilgisayarCreateDto
+
+@{
+    ViewData["Title"] = "Bilgisayar Ekle";
+}
+
+<h2>Bilgisayar Ekle</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Ram" class="form-label"></label>
+        <input asp-for="Ram" class="form-control" type="number" min="1" />
+        <span asp-validation-for="Ram" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cpu" class="form-label"></label>
+        <input asp-for="Cpu" class="form-control" />
+        <span asp-validation-for="Cpu" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Gpu" class="form-label"></label>
+        <input asp-for="Gpu" class="form-control" />
+        <span asp-validation-for="Gpu" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Disk" class="form-label"></label>
+        <input asp-for="Disk" class="form-control" />
+        <span asp-validation-for="Disk" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Fiyat" class="form-label"></label>
+        <input asp-for="Fiyat" class="form-control" type="number" step="0.01" min="0.01" inputmode="decimal" />
+        <span asp-validation-for="Fiyat" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
